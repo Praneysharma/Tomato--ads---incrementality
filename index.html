@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tomato Ads | Performance & Incrementality</title>
+<style>
+:root{--ink:#182230;--muted:#667085;--line:#e5e9ef;--bg:#f5f7fa;--card:#fff;--red:#e65b4f;--green:#16856b;--amber:#b7791f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{background:#17212f;color:#fff;padding:28px max(20px,calc((100% - 1160px)/2))}header p{margin:6px 0 0;color:#c8d1dc}main{max-width:1160px;margin:26px auto;padding:0 18px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:700;color:#9aa8b8}h1{font-size:27px;margin:4px 0}h2{font-size:18px;margin:0 0 14px}.sub{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 8px #17212f08}.kpi .label{font-size:12px;color:var(--muted)}.kpi strong{display:block;font-size:25px;margin:5px 0}.kpi small{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.barrow{display:grid;grid-template-columns:100px 1fr 92px;gap:10px;align-items:center;margin:11px 0;font-size:13px}.track{height:10px;background:#edf0f4;border-radius:20px;overflow:hidden}.fill{height:100%;background:#5c82b8;border-radius:20px}.fill.neg{background:var(--red)}.fill.pos{background:var(--green)}
+.metricline{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}.metricline:last-child{border:0}.callout{border-left:4px solid var(--amber);padding:12px 14px;background:#fff8e8;border-radius:6px;color:#654b1b;margin-top:14px}
+.pill{display:inline-block;border-radius:30px;background:#eef2f6;padding:4px 9px;font-size:11px;color:#445064}.note{font-size:12px;color:var(--muted);margin-top:12px}footer{max-width:1160px;margin:18px auto 36px;padding:0 18px;color:var(--muted);font-size:12px}a{color:#315f9b}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.barrow{grid-template-columns:85px 1fr 78px}.kpi strong{font-size:21px}}
+</style></head><body>
+<header><div class="eyebrow">Tomato Ads · Data Analyst Project</div><h1>Performance & Incrementality Dashboard</h1><p>Six months of campaign activity across nine Indian cities · 6 Apr–4 Oct 2026</p></header>
+<main>
+<div class="grid">
+<section class="card kpi"><div class="label">Delivered GMV</div><strong>₹43.81 Cr</strong><small>Delivered orders only</small></section>
+<section class="card kpi"><div class="label">Ad spend</div><strong>₹77.74 L</strong><small>Recorded click cost</small></section>
+<section class="card kpi"><div class="label">Attributed ROAS</div><strong>3.11×</strong><small>24-hour click attribution</small></section>
+<section class="card kpi"><div class="label">Click-through rate</div><strong>2.29%</strong><small>804,876 clicks / 35.09M impressions</small></section>
+</div>
+<div class="two">
+<section class="card"><h2>Attributed return vs estimated incrementality</h2><div class="metricline"><span>Attributed ROAS</span><strong>3.11×</strong></div><div class="metricline"><span>Estimated incremental ROAS (DiD)</span><strong>0.50×</strong></div><div class="metricline"><span>95% confidence interval</span><strong>−0.07× to 1.08×</strong></div><div class="callout"><b>Interpretation:</b> The estimated incremental return is uncertain; the interval includes zero. Do not treat 3.11× attributed ROAS as causal or scale spend on that figure alone.</div></section>
+<section class="card"><h2>Week 21 GMV change · Week 20 → 21</h2><div class="sub">India · ISO weeks 20 and 21 (May 2026)</div>
+<div class="metricline"><span>Week 20 GMV</span><strong>₹1,65,31,390</strong></div><div class="metricline"><span>Week 21 GMV</span><strong>₹1,64,02,861</strong></div><div class="metricline"><span>Change</span><strong style="color:var(--red)">−₹1,28,529 (−0.78%)</strong></div>
+<div class="note">This decline occurred before the Boost rollout began on 1 June 2026, so it cannot be attributed to Boost.</div></section>
+</div>
+<div class="two">
+<section class="card"><h2>Drivers of Week 21 GMV decline</h2><div class="sub">Shapley decomposition · contribution to national GMV change</div>
+<div class="barrow"><span>AOV</span><div class="track"><div class="fill neg" style="width:100%"></div></div><b>−₹89,743</b></div>
+<div class="barrow"><span>Sessions</span><div class="track"><div class="fill neg" style="width:32.8%"></div></div><b>−₹29,473</b></div>
+<div class="barrow"><span>Conversion</span><div class="track"><div class="fill neg" style="width:10.4%"></div></div><b>−₹9,313</b></div>
+<p class="note">AOV contributed approximately 69.8% of the net decline; sessions 22.9%; conversion 7.2%.</p></section>
+<section class="card"><h2>City movement · Week 20 → 21</h2><div class="sub">Delivered GMV change, selected city results</div>
+<div class="barrow"><span>Delhi</span><div class="track"><div class="fill neg" style="width:100%"></div></div><b>−₹1,15,324</b></div>
+<div class="barrow"><span>Ahmedabad</span><div class="track"><div class="fill neg" style="width:49.1%"></div></div><b>−₹56,635</b></div>
+<div class="barrow"><span>Mumbai</span><div class="track"><div class="fill neg" style="width:47.1%"></div></div><b>−₹54,326</b></div>
+<div class="barrow"><span>Kolkata</span><div class="track"><div class="fill pos" style="width:54.9%"></div></div><b>+₹63,345</b></div>
+<div class="barrow"><span>Jaipur</span><div class="track"><div class="fill pos" style="width:71.5%"></div></div><b>+₹82,476</b></div>
+<p class="note">Delhi accounted for approximately 89.7% of the net national decline; lower sessions were its main driver.</p></section>
+</div>
+<section class="card"><h2>Decision notes & methodology</h2>
+<div class="metricline"><span>Attribution rule</span><strong>Last preceding click, same customer + restaurant, within 24 hours</strong></div>
+<div class="metricline"><span>Revenue basis</span><strong>Delivered GMV = items + delivery fee − discount</strong></div>
+<div class="metricline"><span>Incrementality design</span><strong>Staggered city rollout / difference-in-differences</strong></div>
+<div class="metricline"><span>Key limitation</span><strong>Only nine city clusters; pre-trends imperfect</strong></div>
+<div class="metricline"><span>Recommended action</span><strong>Maintain controlled pilot; run randomized restaurant holdouts</strong></div>
+<p class="note">This dashboard is a static, public project summary built from the submitted analysis outputs. Attribution is descriptive; the DiD estimate is uncertain and should be validated with a randomized holdout. See the repository executive report and SQL files for details.</p></section>
+</main><footer>Tomato Ads analysis · INR · All values rounded for display · <a href="https://github.com/Praneysharma/Tomato--ads---incrementality">View project repository</a></footer>
+</body></html>
