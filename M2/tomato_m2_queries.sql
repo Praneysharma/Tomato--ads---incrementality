@@ -60,19 +60,11 @@ WHERE status = 'delivered';
 SELECT COUNT(DISTINCT restaurant_id) AS boost_advertisers
 FROM ad_clicks;
 
--- Q3. Overall CTR. Aggregate clicks and impressions to campaign grain first
--- to avoid multiplying clicks by the number of daily impression rows.
-WITH clicks AS (
-  SELECT campaign_id, COUNT(*) AS click_count
-  FROM ad_clicks GROUP BY campaign_id
-),
-impressions AS (
-  SELECT campaign_id, SUM(impressions) AS impression_count
-  FROM ad_impressions GROUP BY campaign_id
-)
-SELECT 1.0 * SUM(COALESCE(c.click_count,0)) / NULLIF(SUM(i.impression_count),0) AS ctr
-FROM impressions i
-LEFT JOIN clicks c USING (campaign_id);
+-- Q3. Overall CTR. Independently aggregate all recorded clicks and impressions;
+-- this also includes clicks from campaigns with no matching impression rows.
+SELECT
+  1.0 * (SELECT COUNT(*) FROM ad_clicks)
+  / NULLIF((SELECT SUM(impressions) FROM ad_impressions), 0) AS ctr;
 
 -- Q4. Share of all recorded clicks that received a delivered-order match.
 SELECT 1.0 * COUNT(DISTINCT click_id) /
