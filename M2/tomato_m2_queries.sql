@@ -156,10 +156,10 @@ GROUP BY g.boost_flag
 ORDER BY g.boost_flag DESC;
 
 -- Helper: ISO week number for 2026 dates in this dataset.
--- Move date to Thursday of its ISO week; %W + 1 gives ISO week number.
+-- Move each date back to Monday of its Monday-Sunday week; %W + 1 gives ISO week number.
 -- Q10. Kolkata's lowest delivered-GMV ISO week and preceding-week comparison.
 WITH weekly AS (
-  SELECT CAST(strftime('%W', date(order_ts,'weekday 4')) AS INTEGER) + 1 AS iso_week,
+  SELECT CAST(strftime('%W', date(order_ts, '-' || ((CAST(strftime('%w', order_ts) AS INTEGER) + 6) % 7) || ' days')) AS INTEGER) + 1 AS iso_week,
          SUM(order_value_inr) AS gmv_inr
   FROM clean_orders
   WHERE status = 'delivered'
@@ -212,7 +212,7 @@ FROM ranked;
 
 -- Q14. India delivered GMV in ISO Week 20 vs ISO Week 21 of 2026.
 WITH weekly AS (
-  SELECT CAST(strftime('%W', date(order_ts,'weekday 4')) AS INTEGER) + 1 AS iso_week,
+  SELECT CAST(strftime('%W', date(order_ts, '-' || ((CAST(strftime('%w', order_ts) AS INTEGER) + 6) % 7) || ' days')) AS INTEGER) + 1 AS iso_week,
          SUM(order_value_inr) AS gmv_inr
   FROM clean_orders
   WHERE status = 'delivered'
