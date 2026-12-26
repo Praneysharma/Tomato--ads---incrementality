@@ -1,0 +1,7 @@
+Metric decision,Chosen definition,Reason / caveat
+GMV,"Delivered only; items + delivery fee - discount","Metric spec does not specify order status or components."
+Click attribution,"Nearest preceding click, same non-null customer and restaurant, within 24 hours","Attribution window unspecified; chosen and documented consistently."
+CTR,"All clicks / all impressions","Metric spec says clicks / impressions; viewable-only sensitivity can be added."
+Boost advertiser,"Restaurant with at least one recorded Boost click","Recorded click evidence used as active participation proxy."
+Week,"ISO calendar week","ISO week numbering used for reproducibility."
+AOV comparison,"Post-city-launch delivered orders; any-click advertiser vs others","Descriptive comparison only; restaurants self-select, so not causal."
