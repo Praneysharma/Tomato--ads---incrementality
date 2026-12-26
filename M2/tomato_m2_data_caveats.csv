@@ -1,0 +1,5 @@
+Audit check,Result,Action
+Duplicate order IDs,"1200 duplicated IDs; two groups have conflicting values","Current analysis keeps earliest order_ts; investigate conflicting groups in final QA."
+Null customer_id,"400 raw order rows","Exclude null customer IDs from click-to-order attribution; retain orders in GMV/status totals."
+Clicks before campaign start,368,"Flag as data quality issue; do not silently delete."
+City naming,"Bangalore/Bengaluru, Bombay/Mumbai, Calcutta/Kolkata, New Delhi/Delhi","Canonicalize before city analysis."
