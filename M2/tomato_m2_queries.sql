@@ -15,7 +15,7 @@ WITH ranked AS (
          ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY order_ts) AS rn
   FROM orders
 )
-SELECT order_id, restaurant_id, customer_id,
+SELECT order_id, restaurant_id, NULLIF(TRIM(customer_id),'') AS customer_id,
        CASE city
          WHEN 'Bangalore' THEN 'Bengaluru'
          WHEN 'Bombay' THEN 'Mumbai'
